@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.env
+
+# Build artifacts
+*.deb
+*.rpm
+deb/whisper-stt_*/
+rpm/BUILD/
+rpm/BUILDROOT/
+rpm/RPMS/
+rpm/SRPMS/
+
+# Temp files
+*.log
+*.tmp
+*.wav
+*.txt
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Whisper STT
+Comment=Speech-to-Text Widget usando Whisper
+Exec=/usr/bin/python3 /home/gpr/whisper-web/whisper-widget.py
+Icon=audio-input-microphone
+Terminal=false
+Type=Application
+Categories=AudioVideo;Audio;Utility;
+Keywords=speech;text;whisper;transcription;audio;
+StartupNotify=false
+X-GNOME-Autostart-enabled=true

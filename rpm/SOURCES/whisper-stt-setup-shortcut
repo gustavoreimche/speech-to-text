@@ -1,0 +1,26 @@
+#!/bin/bash
+# Configura atalho de teclado para Whisper STT no GNOME
+
+if [ "$XDG_CURRENT_DESKTOP" = "ubuntu:GNOME" ] || [ "$XDG_CURRENT_DESKTOP" = "GNOME" ]; then
+    EXISTING=$(gsettings get org.gnome.settings-daemon.plugins.media-keys custom-keybindings 2>/dev/null)
+
+    if [ "$EXISTING" = "@as []" ] || [ -z "$EXISTING" ]; then
+        gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings "['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/whisper/']"
+    else
+        # Verificar se já existe
+        if ! echo "$EXISTING" | grep -q "whisper"; then
+            NEW=$(echo "$EXISTING" | sed "s/]$/, '\/org\/gnome\/settings-daemon\/plugins\/media-keys\/custom-keybindings\/whisper\/']/")
+            gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings "$NEW"
+        fi
+    fi
+
+    gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/whisper/ name 'Whisper STT'
+    gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/whisper/ command '/usr/bin/whisper-stt'
+    gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/whisper/ binding '<Super><Shift>w'
+
+    echo "Atalho configurado: Super+Shift+W"
+else
+    echo "GNOME não detectado. Configure o atalho manualmente:"
+    echo "  Comando: /usr/bin/whisper-stt"
+    echo "  Atalho sugerido: Super+Shift+W"
+fi

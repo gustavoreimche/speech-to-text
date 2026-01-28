@@ -1,0 +1,13 @@
+Package: whisper-stt
+Version: 1.0.0-1
+Section: sound
+Priority: optional
+Architecture: all
+Depends: python3, python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-appindicator3-0.1, gir1.2-notify-0.7, ffmpeg
+Maintainer: User <user@localhost>
+Description: Speech-to-Text widget usando Whisper AI
+ Widget flutuante para transcrição de áudio usando Whisper AI.
+ Pressione Super+Shift+W para abrir, fale, e o texto será copiado
+ para o clipboard.
+ .
+ Requer instalação adicional: pip install openai-whisper
